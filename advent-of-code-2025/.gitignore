@@ -1,0 +1,3 @@
+# ignore all input and text files
+input_*
+puzzle_text*
