@@ -1,14 +1,7 @@
 # Advent of Code 2026 - Puzzle Day 3
 
 ## importing relevant packages and functions
-from itertools import combinations_with_replacement
 from itertools import product
-
-## read input file into list
-with open('testinput_day3.txt', 'r') as file:
-    forest_map = file.read().splitlines()
-
-print(f'Input Text: {type(forest_map), forest_map}')
 
 ## algorithm for part 1
 
@@ -17,7 +10,7 @@ idea:
 - write a function to identify squares: 
     - get index of first hashtag
     - check for second hashtag in the same line and get index
-    - check if there are hashtags at lines further down with the reversed indices (elem 1: 0,1; elem 2: 0,5; then elem 3: 5,1; elem 4: 5,5)
+    - check if there are hashtags at lines further down with the same distance as between first and second hashtag
     - if yes: count square
     - keep first index, but move second index (iterate through entire row for second index)
     - replace trees in checked row to highlight that it was counted
@@ -57,6 +50,15 @@ def square_counter(map, start_row=0, start_column=0):
                 map[r] = map[r].replace('#', '.', 1)                                   # replace current tree so that squares does not get counted twice
     return square_count
 
+## solution part 1
+
+    ## read input file into list
+with open('testinput_day3.txt', 'r') as file:
+    forest_map = file.read().splitlines()
+
+print(f'Input Text: {type(forest_map), forest_map}')
+
+    ## call function
 square_count = square_counter(forest_map)
 
 print(f'Solution Part 1: {square_count}')
@@ -102,8 +104,8 @@ def rotated_square_counter(map, start_row=0, start_column=0):
                     for c2 in range(col_count):
                         if (map[r2][c2] == '#' and (r,c) != (r2,c2)):                                   # second element
                             print(f'Second Element: ({r2}, {c2})')
-                            r_steps = r2 - r
-                            c_steps = c2 - c
+                            r_steps = abs(r2 - r)
+                            c_steps = abs(c2 - c)
                             total_steps = r_steps + c_steps
                             print(f'Total Distance Between Elements: {total_steps}')
 
@@ -129,7 +131,7 @@ def rotated_square_counter(map, start_row=0, start_column=0):
                                 fourth_elem = map[r2_new][c2_new]                           # fourth elem = second elem + step combo
                                 print(f'Fourth Element: ({r2_new}, {c2_new})')
 
-                                dist_34_elem = abs(r2_new - r_new) + abs(c2_new - c_new)     # ATTENTION: this is not working!
+                                dist_34_elem = abs(r2_new - r_new) + abs(c2_new - c_new)
                                 print(f'Dist. 3. and 4. Element: {dist_34_elem}')
 
                                 # check conditions (third + fourth elem. have to be a tree + their distance has to be the same as total_steps + cannot be the same as the first/second elem.)
@@ -137,9 +139,11 @@ def rotated_square_counter(map, start_row=0, start_column=0):
                                     square_count += 1
                                     print(f'Square Count: {square_count}')
 
-                                map[r] = map[r].replace('#', '.', 1)                                # replace current tree so that squares does not get counted twice
+                                map[r] = map[r].replace('#', '.', 1)                    # replace current tree so that squares does not get counted twice
                     
     return square_count
+
+## solution part 2
 
     ## reload data
 with open('testinput_day3.txt', 'r') as file:
@@ -147,6 +151,7 @@ with open('testinput_day3.txt', 'r') as file:
 
 print(f'Input Text: {type(forest_map), forest_map}')
 
+    ## call function
 rot_square_count = rotated_square_counter(forest_map)
 
 print(f'Solution Part 2: {rot_square_count}')
