@@ -1,8 +1,5 @@
 # Advent of Code 2026 - Puzzle Day 3
 
-## importing relevant packages and functions
-from itertools import product
-
 ## algorithm for part 1
 
 '''
@@ -97,13 +94,13 @@ def rotated_square_counter(map, start_row=0, start_column=0):
     for r in range(row_count - 1):
         for c in range(col_count):
             if map[r][c] == '#':                                                                        # first element
-                print(f'\n---- First Element: ({r}, {c}) ----')
+                # print(f'\n---- First Element: ({r}, {c}) ----')
 
                 # iterate through remaining matrix (all rows, all columns)
                 for r2 in range(row_count):
                     for c2 in range(col_count):
                         if (map[r2][c2] == '#' and (r,c) != (r2,c2)):                                   # second element
-                            print(f'Second Element: ({r2}, {c2})')
+                            # print(f'Second Element: ({r2}, {c2})')
                             r_steps = abs(r2 - r)
                             c_steps = abs(c2 - c)
                             total_steps = r_steps + c_steps
@@ -112,24 +109,18 @@ def rotated_square_counter(map, start_row=0, start_column=0):
                             r3, c3 = (r + c_steps, c - r_steps) if (0 <= r+c_steps < row_count and 0 <= c-r_steps < col_count) else (r,c)
                             r4, c4 = (r2 + c_steps, c2 - r_steps) if (0 <= r2+c_steps < row_count and 0 <= c2-r_steps < col_count) else (r2,c2)
 
-                            '''
-                            third_elem = map[r3][c3]                                                    # third elem = first elem + step combo
-                            print(f'Third Element: ({r3}, {c3})')
-                            fourth_elem = map[r4][c4]                                                   # fourth elem = second elem + step combo
-                            print(f'Fourth Element: ({r4}, {c4})')
-                            '''
-
                             dist_34_elem = abs(r4 - r3) + abs(c4 - c3)
                             # print(f'Dist. 3. and 4. Element: {dist_34_elem}')
                             
-                            # check conditions (third + fourth elem. have to be a tree + their distance has to be the same as total_steps + no duplicates)
-                            if (map[r3][c3] == '#' and map[r4][c4] == '#' and dist_34_elem == total_steps and (r,c) != (r3,c3) and (r,c) != (r2,c2) and (r,c) != (r4,c4) and (r2,c2) != (r3,c3) and (r2,c2) != (r4,c4) and (r3,c3) != (r4, c4)):
-                                third_elem = map[r3][c3]                                                    # third elem = first elem + step combo
-                                print(f'Third Element: ({r3}, {c3})')
-                                fourth_elem = map[r4][c4]                                                   # fourth elem = second elem + step combo
-                                print(f'Fourth Element: ({r4}, {c4})')
+                            # check conditions (third + fourth elem. have to be a tree + their distance has to be the same as total_steps + no duplicates + first elem has to be on the left of second elem)
+                            if (map[r3][c3] == '#' and map[r4][c4] == '#' and dist_34_elem == total_steps and c < c2 and (r,c) != (r3,c3) and (r,c) != (r2,c2) and (r,c) != (r4,c4) and (r2,c2) != (r3,c3) and (r2,c2) != (r4,c4) and (r3,c3) != (r4, c4)):
+                                # third_elem = map[r3][c3]                                                    # third elem = first elem + step combo
+                                # print(f'Third Element: ({r3}, {c3})')
+                                # fourth_elem = map[r4][c4]                                                   # fourth elem = second elem + step combo
+                                # print(f'Fourth Element: ({r4}, {c4})')
+
                                 square_count += 1
-                                print(f'-- Square Count: {square_count} --\n')
+                                # print(f'-- Square Count: {square_count} --\n')
                             
                 map[r] = map[r].replace('#', '.', 1)
 
@@ -138,7 +129,7 @@ def rotated_square_counter(map, start_row=0, start_column=0):
 ## solution part 2
 
     ## reload data
-with open('testinput_day3.txt', 'r') as file:
+with open('input_day3.txt', 'r') as file:
     forest_map = file.read().splitlines()
 
 print(f'Input Text: {type(forest_map), forest_map}')
