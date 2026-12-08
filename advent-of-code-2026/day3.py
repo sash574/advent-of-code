@@ -70,8 +70,8 @@ idea:
 - write a function to identify rotated squares: 
     - get index of first hashtag
     - find next hashtag in the grid
-    - calculate distance as steps along the columns + steps along the rows (total_steps); can you do this with vector norms and angles?
-    - iterate through map with any combination of col steps + row steps that sums up to the total steps as the distance from the first element and the second element respectively and check whether there is a hashtag there (third and fourth hashtag, respectively)
+    - calculate distance as steps along the columns + steps along the rows (total_steps)
+    - calculate position of third and fourth element using the row & column steps, respectively; check whethere there is a hashtag there 
     - check if distance between third and fourth hashtag equals number of total_steps
     - if all yes: count square
     - replace first hashtag
@@ -96,10 +96,10 @@ def rotated_square_counter(map, start_row=0, start_column=0):
 
     for r in range(row_count - 1):
         for c in range(col_count):
-            if map[r][c] == '#':                                                # first element
-                print(f'First Element: ({r}, {c})')
+            if map[r][c] == '#':                                                                        # first element
+                print(f'\n---- First Element: ({r}, {c}) ----')
 
-                # iterate through remaining matrix (rows below, all columns)
+                # iterate through remaining matrix (all rows, all columns)
                 for r2 in range(row_count):
                     for c2 in range(col_count):
                         if (map[r2][c2] == '#' and (r,c) != (r2,c2)):                                   # second element
@@ -107,40 +107,32 @@ def rotated_square_counter(map, start_row=0, start_column=0):
                             r_steps = abs(r2 - r)
                             c_steps = abs(c2 - c)
                             total_steps = r_steps + c_steps
-                            print(f'Total Distance Between Elements: {total_steps}')
+                            # print(f'Total Distance Between Elements: {total_steps}')
 
-                            step_comb = list(product(range(total_steps + 1), repeat=2))                         # all possible combinations of steps
-                            print(f'All Step Comb.: {step_comb}')
-                            filtered_step_comb = [pair for pair in step_comb if sum(pair) == total_steps]   # use only combinations that sum to total_steps
-                            print(f'Filtered Step Comb.: {filtered_step_comb}')
+                            r3, c3 = (r + c_steps, c - r_steps) if (0 <= r+c_steps < row_count and 0 <= c-r_steps < col_count) else (r,c)
+                            r4, c4 = (r2 + c_steps, c2 - r_steps) if (0 <= r2+c_steps < row_count and 0 <= c2-r_steps < col_count) else (r2,c2)
 
-                            # iterate through reachable grid points with combination of r_steps and c_steps; both from first element and from second element
-                            for sc in filtered_step_comb:
-                                print(sc)
-                                rs, cs = sc                                                 # current row and column step
+                            '''
+                            third_elem = map[r3][c3]                                                    # third elem = first elem + step combo
+                            print(f'Third Element: ({r3}, {c3})')
+                            fourth_elem = map[r4][c4]                                                   # fourth elem = second elem + step combo
+                            print(f'Fourth Element: ({r4}, {c4})')
+                            '''
 
-                                # calculate new coordinates of third and fourth point (within bounds of data)
-                                r_new, c_new = (r + rs, c + cs) if (r+rs < row_count and c+cs < col_count) else (r,c)
-                                print(r_new, c_new)
+                            dist_34_elem = abs(r4 - r3) + abs(c4 - c3)
+                            # print(f'Dist. 3. and 4. Element: {dist_34_elem}')
+                            
+                            # check conditions (third + fourth elem. have to be a tree + their distance has to be the same as total_steps + no duplicates)
+                            if (map[r3][c3] == '#' and map[r4][c4] == '#' and dist_34_elem == total_steps and (r,c) != (r3,c3) and (r,c) != (r2,c2) and (r,c) != (r4,c4) and (r2,c2) != (r3,c3) and (r2,c2) != (r4,c4) and (r3,c3) != (r4, c4)):
+                                third_elem = map[r3][c3]                                                    # third elem = first elem + step combo
+                                print(f'Third Element: ({r3}, {c3})')
+                                fourth_elem = map[r4][c4]                                                   # fourth elem = second elem + step combo
+                                print(f'Fourth Element: ({r4}, {c4})')
+                                square_count += 1
+                                print(f'-- Square Count: {square_count} --\n')
+                            
+                map[r] = map[r].replace('#', '.', 1)
 
-                                r2_new, c2_new = (r2 + rs, c2 + cs) if (r2+rs < row_count and c2+cs < col_count) else (r2, c2)
-                                print(r2_new, c2_new)
-
-                                third_elem = map[r_new][c_new]                              # third elem = first elem + step combo
-                                print(f'Third Element: ({r_new}, {c_new})')
-                                fourth_elem = map[r2_new][c2_new]                           # fourth elem = second elem + step combo
-                                print(f'Fourth Element: ({r2_new}, {c2_new})')
-
-                                dist_34_elem = abs(r2_new - r_new) + abs(c2_new - c_new)
-                                print(f'Dist. 3. and 4. Element: {dist_34_elem}')
-
-                                # check conditions (third + fourth elem. have to be a tree + their distance has to be the same as total_steps + cannot be the same as the first/second elem.)
-                                if (third_elem == '#' and fourth_elem == '#' and dist_34_elem == total_steps and (r,c) != (r_new,c_new) and (r2,c2) != (r2_new, c2_new)):
-                                    square_count += 1
-                                    print(f'Square Count: {square_count}')
-
-                                map[r] = map[r].replace('#', '.', 1)                    # replace current tree so that squares does not get counted twice
-                    
     return square_count
 
 ## solution part 2
