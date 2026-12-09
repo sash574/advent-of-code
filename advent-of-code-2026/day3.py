@@ -50,7 +50,7 @@ def square_counter(map, start_row=0, start_column=0):
 ## solution part 1
 
     ## read input file into list
-with open('testinput_day3.txt', 'r') as file:
+with open('input_day3.txt', 'r') as file:
     forest_map = file.read().splitlines()
 
 print(f'Input Text: {type(forest_map), forest_map}')
